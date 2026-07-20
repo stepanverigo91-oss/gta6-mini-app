@@ -3,29 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>ROCKSTAR GTA 6 STORE</title>
+    <title>GTA 6 Store</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #0a0a0f;
-            --bg-secondary: #12121a;
-            --bg-card: #1a1a2e;
-            --bg-card-hover: #252540;
-            --accent: #ff6b35;
-            --accent-glow: rgba(255, 107, 53, 0.3);
-            --accent-secondary: #ff8c42;
-            --text-primary: #ffffff;
-            --text-secondary: #a0a0b8;
-            --text-muted: #6b6b8a;
-            --success: #00d4aa;
-            --danger: #ff4757;
-            --warning: #ffa502;
-            --border: rgba(255, 255, 255, 0.08);
-            --gradient-1: linear-gradient(135deg, #ff6b35 0%, #ff8c42 50%, #ffa502 100%);
-            --gradient-2: linear-gradient(135deg, #1a1a2e 0%, #252540 100%);
-            --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            --shadow-glow: 0 0 40px rgba(255, 107, 53, 0.15);
+            --bg-primary: #07070b;
+            --bg-secondary: #0e0e14;
+            --bg-card: #14141e;
+            --bg-card-hover: #1e1e2c;
+            --accent: #00f0ff;
+            --accent-glow: rgba(0, 240, 255, 0.2);
+            --accent-secondary: #7000ff;
+            --text-primary: #f0f0f5;
+            --text-secondary: #8a8aa3;
+            --text-muted: #55556e;
+            --success: #00ff88;
+            --danger: #ff3366;
+            --warning: #ffcc00;
+            --border: rgba(255, 255, 255, 0.06);
+            --gradient-1: linear-gradient(135deg, #00f0ff 0%, #7000ff 50%, #ff3366 100%);
+            --gradient-2: linear-gradient(135deg, #14141e 0%, #1e1e2c 100%);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 40px rgba(0, 240, 255, 0.1);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -40,26 +40,39 @@
             padding-bottom: 90px;
         }
 
-        /* Background Particles */
-        .bg-particles {
+        .bg-grid {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none; z-index: 0; overflow: hidden;
-        }
-        .particle {
-            position: absolute; width: 2px; height: 2px;
-            background: var(--accent); border-radius: 50%; opacity: 0.3;
-            animation: float 15s infinite;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
-            10% { opacity: 0.3; } 90% { opacity: 0.3; }
-            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+            pointer-events: none; z-index: 0;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
         }
 
-        /* Header */
+        .orb {
+            position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0;
+            animation: orbFloat 20s infinite ease-in-out;
+        }
+        .orb-1 { width: 300px; height: 300px; background: rgba(0, 240, 255, 0.08); top: 10%; left: -10%; animation-delay: 0s; }
+        .orb-2 { width: 250px; height: 250px; background: rgba(112, 0, 255, 0.08); top: 60%; right: -10%; animation-delay: -7s; }
+        .orb-3 { width: 200px; height: 200px; background: rgba(255, 51, 102, 0.06); bottom: 20%; left: 30%; animation-delay: -14s; }
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        .scanline {
+            position: fixed; top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0.1; pointer-events: none; z-index: 999;
+            animation: scanline 8s linear infinite;
+        }
+        @keyframes scanline { 0% { top: -4px; } 100% { top: 100vh; } }
+
         .header {
             position: sticky; top: 0; z-index: 100;
-            background: rgba(10, 10, 15, 0.95); backdrop-filter: blur(20px);
+            background: rgba(7, 7, 11, 0.9); backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border);
             padding: 16px 20px; display: flex; align-items: center; justify-content: space-between;
         }
@@ -67,8 +80,10 @@
         .logo-icon {
             width: 40px; height: 40px; background: var(--gradient-1);
             border-radius: 12px; display: flex; align-items: center; justify-content: center;
-            font-size: 20px; box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+            font-size: 20px; box-shadow: 0 4px 20px rgba(0, 240, 255, 0.3);
+            animation: logoPulse 3s infinite;
         }
+        @keyframes logoPulse { 0%, 100% { box-shadow: 0 4px 20px rgba(0, 240, 255, 0.3); } 50% { box-shadow: 0 4px 30px rgba(0, 240, 255, 0.5); } }
         .logo-text {
             font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 18px;
             background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
@@ -81,14 +96,12 @@
         .balance-badge:hover { border-color: var(--accent); box-shadow: 0 0 20px var(--accent-glow); }
         .balance-badge .amount { color: var(--accent); font-family: 'Orbitron', sans-serif; }
 
-        /* Main Content */
         .main-content { position: relative; z-index: 1; }
 
-        /* Hero */
         .hero { padding: 24px 20px; text-align: center; }
         .hero-badge {
             display: inline-flex; align-items: center; gap: 6px;
-            background: rgba(255, 107, 53, 0.15); border: 1px solid rgba(255, 107, 53, 0.3);
+            background: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.2);
             color: var(--accent); padding: 6px 14px; border-radius: 20px;
             font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
             margin-bottom: 16px; animation: pulse 2s infinite;
@@ -98,7 +111,6 @@
         .hero h1 .highlight { background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .hero-subtitle { color: var(--text-secondary); font-size: 15px; line-height: 1.5; max-width: 300px; margin: 0 auto 24px; }
 
-        /* Game Card */
         .game-card {
             background: var(--gradient-2); border: 1px solid var(--border); border-radius: 24px;
             margin: 0 20px 24px; overflow: hidden; position: relative;
@@ -107,10 +119,10 @@
         .game-card:active { transform: scale(0.98); }
         .game-card::before {
             content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            background: linear-gradient(90deg, transparent, var(--accent), var(--accent-secondary), transparent);
         }
         .game-image {
-            width: 100%; height: 200px; background: linear-gradient(135deg, #1a1a2e 0%, #2d2d4a 50%, #1a1a2e 100%);
+            width: 100%; height: 200px; background: linear-gradient(135deg, #0e0e14 0%, #1a1a2e 50%, #0e0e14 100%);
             display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
         }
         .game-image::after { content: '🎮'; font-size: 80px; opacity: 0.3; filter: blur(2px); }
@@ -118,12 +130,12 @@
         .discount-badge {
             position: absolute; top: 16px; right: 16px; background: var(--danger); color: white;
             padding: 6px 12px; border-radius: 10px; font-weight: 700; font-size: 13px;
-            box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.4);
         }
         .game-info { padding: 20px; }
         .game-title { font-family: 'Orbitron', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
         .game-features { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-        .feature-tag { background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; font-size: 12px; color: var(--text-secondary); }
+        .feature-tag { background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; font-size: 12px; color: var(--text-secondary); }
         .price-section { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
         .old-price { font-size: 18px; color: var(--text-muted); text-decoration: line-through; }
         .current-price { font-family: 'Orbitron', sans-serif; font-size: 32px; font-weight: 900; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -131,10 +143,14 @@
             width: 100%; background: var(--gradient-1); border: none; color: white; padding: 16px;
             border-radius: 16px; font-size: 16px; font-weight: 700; cursor: pointer;
             display: flex; align-items: center; justify-content: center; gap: 8px;
-            transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(255, 107, 53, 0.3); font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease; box-shadow: 0 4px 20px rgba(0, 240, 255, 0.3); font-family: 'Inter', sans-serif;
         }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255, 107, 53, 0.4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0, 240, 255, 0.4); }
         .btn-primary:active { transform: translateY(0); }
+        .btn-primary:disabled {
+            background: var(--bg-card-hover); color: var(--text-muted); cursor: not-allowed;
+            box-shadow: none; transform: none;
+        }
         .btn-secondary {
             width: 100%; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary);
             padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 600; cursor: pointer;
@@ -142,8 +158,21 @@
             transition: all 0.3s ease; margin-top: 10px;
         }
         .btn-secondary:hover { border-color: var(--accent); background: var(--bg-card-hover); }
+        .btn-danger {
+            width: 100%; background: rgba(255, 51, 102, 0.15); border: 1px solid rgba(255, 51, 102, 0.3);
+            color: var(--danger); padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 600;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: all 0.3s ease; margin-top: 10px;
+        }
+        .btn-danger:hover { background: rgba(255, 51, 102, 0.25); }
+        .btn-success {
+            width: 100%; background: rgba(0, 255, 136, 0.15); border: 1px solid rgba(0, 255, 136, 0.3);
+            color: var(--success); padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 600;
+            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+            transition: all 0.3s ease; margin-top: 10px;
+        }
+        .btn-success:hover { background: rgba(0, 255, 136, 0.25); }
 
-        /* Section */
         .section { padding: 0 20px; margin-bottom: 24px; }
         .section-title { font-family: 'Orbitron', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
         .platforms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
@@ -165,32 +194,29 @@
         .region-flag { font-size: 20px; }
         .region-name { font-size: 14px; font-weight: 500; }
 
-        /* Why Us */
         .why-us { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin: 0 20px 24px; }
         .why-us-title { font-family: 'Orbitron', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 16px; text-align: center; }
         .benefits-list { display: flex; flex-direction: column; gap: 12px; }
         .benefit-item { display: flex; align-items: center; gap: 12px; padding: 10px; background: rgba(255,255,255,0.03); border-radius: 12px; }
-        .benefit-icon { width: 36px; height: 36px; background: rgba(0, 212, 170, 0.15); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+        .benefit-icon { width: 36px; height: 36px; background: rgba(0, 255, 136, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
         .benefit-text { font-size: 14px; color: var(--text-secondary); }
         .benefit-text strong { color: var(--text-primary); display: block; margin-bottom: 2px; }
 
-        /* Bottom Nav */
         .bottom-nav {
             position: fixed; bottom: 0; left: 0; right: 0;
-            background: rgba(10, 10, 15, 0.95); backdrop-filter: blur(20px);
+            background: rgba(7, 7, 11, 0.95); backdrop-filter: blur(20px);
             border-top: 1px solid var(--border); padding: 8px 20px 24px;
             display: flex; justify-content: space-around; z-index: 100;
         }
         .nav-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 16px; cursor: pointer; border-radius: 12px; transition: all 0.3s ease; color: var(--text-muted); text-decoration: none; }
         .nav-item:hover, .nav-item.active { color: var(--accent); }
-        .nav-item.active { background: rgba(255, 107, 53, 0.1); }
+        .nav-item.active { background: rgba(0, 240, 255, 0.1); }
         .nav-icon { font-size: 22px; }
         .nav-label { font-size: 11px; font-weight: 500; }
 
-        /* Modal */
         .modal-overlay {
             position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(10px); z-index: 200;
+            background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px); z-index: 200;
             display: flex; align-items: flex-end; justify-content: center;
             opacity: 0; visibility: hidden; transition: all 0.3s ease;
         }
@@ -199,13 +225,13 @@
             background: var(--bg-secondary); border-radius: 24px 24px 0 0; width: 100%;
             max-height: 90vh; overflow-y: auto; padding: 24px 20px 40px;
             transform: translateY(100%); transition: transform 0.3s ease;
+            border-top: 1px solid rgba(0, 240, 255, 0.1);
         }
         .modal-overlay.active .modal-content { transform: translateY(0); }
         .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
         .modal-title { font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 700; }
         .modal-close { width: 36px; height: 36px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-secondary); font-size: 18px; }
 
-        /* Crypto List */
         .crypto-list { display: flex; flex-direction: column; gap: 10px; }
         .crypto-item {
             background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
@@ -218,7 +244,6 @@
         .crypto-network { font-size: 12px; color: var(--text-muted); }
         .crypto-arrow { color: var(--text-muted); font-size: 18px; }
 
-        /* Wallet Display */
         .wallet-display {
             background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
             padding: 20px; text-align: center; margin-bottom: 16px;
@@ -236,18 +261,16 @@
         }
         .copy-btn:active { transform: scale(0.95); }
 
-        /* Payment Steps */
         .payment-steps { display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; }
         .step-item { display: flex; gap: 12px; align-items: flex-start; }
         .step-number {
             width: 28px; height: 28px; background: var(--accent); border-radius: 50%;
             display: flex; align-items: center; justify-content: center; font-size: 14px;
-            font-weight: 700; flex-shrink: 0; color: white;
+            font-weight: 700; flex-shrink: 0; color: var(--bg-primary);
         }
         .step-text { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
         .step-text strong { color: var(--text-primary); }
 
-        /* Input Fields */
         .input-group { margin-bottom: 16px; }
         .input-label { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; display: block; }
         .input-field {
@@ -259,9 +282,8 @@
         .input-field::placeholder { color: var(--text-muted); }
         textarea.input-field { min-height: 100px; resize: vertical; }
 
-        /* Profile */
         .profile-header { padding: 24px 20px; text-align: center; background: var(--gradient-2); border-bottom: 1px solid var(--border); }
-        .avatar { width: 80px; height: 80px; background: var(--gradient-1); border-radius: 24px; display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 16px; box-shadow: 0 8px 30px rgba(255, 107, 53, 0.3); }
+        .avatar { width: 80px; height: 80px; background: var(--gradient-1); border-radius: 24px; display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 16px; box-shadow: 0 8px 30px rgba(0, 240, 255, 0.3); }
         .profile-name { font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 4px; }
         .profile-id { font-size: 13px; color: var(--text-muted); font-family: monospace; }
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 20px; }
@@ -274,13 +296,12 @@
             padding: 16px; display: flex; align-items: center; gap: 14px; cursor: pointer; transition: all 0.3s ease;
         }
         .menu-item:hover { border-color: var(--accent); background: var(--bg-card-hover); }
-        .menu-icon { width: 40px; height: 40px; background: rgba(255, 107, 53, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .menu-icon { width: 40px; height: 40px; background: rgba(0, 240, 255, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
         .menu-text { flex: 1; font-weight: 500; font-size: 15px; }
         .menu-arrow { color: var(--text-muted); }
 
-        /* Support Chat */
         .support-header { padding: 24px 20px; text-align: center; }
-        .support-avatar { width: 64px; height: 64px; background: linear-gradient(135deg, #00d4aa, #00a884); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 16px; box-shadow: 0 8px 25px rgba(0, 212, 170, 0.3); }
+        .support-avatar { width: 64px; height: 64px; background: linear-gradient(135deg, #00ff88, #00a884); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 16px; box-shadow: 0 8px 25px rgba(0, 255, 136, 0.3); }
         .support-title { font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; }
         .support-subtitle { color: var(--text-secondary); font-size: 14px; max-width: 280px; margin: 0 auto 24px; }
         .chat-container { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; margin: 0 20px 100px; padding: 16px; min-height: 300px; max-height: 400px; overflow-y: auto; }
@@ -290,13 +311,14 @@
             background: var(--bg-secondary); border-radius: 14px; padding: 12px 16px;
             margin-bottom: 10px; max-width: 85%; word-break: break-word;
         }
-        .chat-message.user { background: rgba(255, 107, 53, 0.15); border: 1px solid rgba(255, 107, 53, 0.2); margin-left: auto; }
-        .chat-message.admin { background: rgba(0, 212, 170, 0.1); border: 1px solid rgba(0, 212, 170, 0.2); }
+        .chat-message.user { background: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.15); margin-left: auto; }
+        .chat-message.admin { background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.15); }
         .chat-message-time { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
         .chat-message-text { font-size: 14px; line-height: 1.4; }
+        .chat-message-sender { font-size: 11px; color: var(--accent); margin-bottom: 4px; font-weight: 600; }
         .input-area {
             position: fixed; bottom: 80px; left: 0; right: 0; padding: 12px 20px;
-            background: rgba(10, 10, 15, 0.95); backdrop-filter: blur(20px);
+            background: rgba(7, 7, 11, 0.95); backdrop-filter: blur(20px);
             border-top: 1px solid var(--border); display: flex; gap: 10px; z-index: 50;
         }
         .message-input {
@@ -308,18 +330,16 @@
         .send-btn {
             width: 44px; height: 44px; background: var(--gradient-1); border: none;
             border-radius: 14px; display: flex; align-items: center; justify-content: center;
-            cursor: pointer; font-size: 18px; box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+            cursor: pointer; font-size: 18px; box-shadow: 0 4px 15px rgba(0, 240, 255, 0.3);
         }
         .send-btn:active { transform: scale(0.95); }
 
-        /* Success */
         .success-animation { text-align: center; padding: 40px 20px; }
-        .success-circle { width: 80px; height: 80px; background: linear-gradient(135deg, #00d4aa, #00a884); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 20px; animation: successPop 0.5s ease; box-shadow: 0 8px 30px rgba(0, 212, 170, 0.3); }
+        .success-circle { width: 80px; height: 80px; background: linear-gradient(135deg, #00ff88, #00a884); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 20px; animation: successPop 0.5s ease; box-shadow: 0 8px 30px rgba(0, 255, 136, 0.3); }
         @keyframes successPop { 0% { transform: scale(0); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
         .success-title { font-family: 'Orbitron', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
         .success-text { color: var(--text-secondary); font-size: 15px; margin-bottom: 24px; }
 
-        /* Toast */
         .toast {
             position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-100px);
             background: var(--bg-card); border: 1px solid var(--accent); border-radius: 12px;
@@ -329,49 +349,148 @@
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
         .toast.success { border-color: var(--success); }
         .toast.error { border-color: var(--danger); }
+        .toast.warning { border-color: var(--warning); }
 
-        /* Page transitions */
         .page { display: none; animation: fadeIn 0.3s ease; }
         .page.active { display: block; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Scrollbar */
         ::-webkit-scrollbar { width: 4px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 
-        /* Responsive */
+        /* Admin Panel Styles */
+        .admin-badge {
+            background: linear-gradient(135deg, rgba(255, 51, 102, 0.2), rgba(112, 0, 255, 0.2));
+            border: 1px solid rgba(255, 51, 102, 0.3);
+            color: var(--danger);
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .admin-header {
+            background: linear-gradient(135deg, rgba(255, 51, 102, 0.1), rgba(112, 0, 255, 0.1));
+            border-bottom: 1px solid rgba(255, 51, 102, 0.2);
+        }
+        .notification-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            border-left: 3px solid var(--warning);
+        }
+        .notification-card:hover { border-color: var(--accent); }
+        .notification-card.deposit { border-left-color: var(--accent); }
+        .notification-card.order { border-left-color: var(--success); }
+        .notification-card.support { border-left-color: var(--warning); }
+        .notification-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 8px;
+        }
+        .notification-type {
+            font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .notification-type.deposit { color: var(--accent); }
+        .notification-type.order { color: var(--success); }
+        .notification-type.support { color: var(--warning); }
+        .notification-time { font-size: 11px; color: var(--text-muted); }
+        .notification-body { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+        .notification-body strong { color: var(--text-primary); }
+        .notification-actions {
+            display: flex; gap: 8px; margin-top: 12px;
+        }
+        .notification-actions button {
+            flex: 1; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 600;
+            cursor: pointer; border: none; transition: all 0.3s ease;
+        }
+        .btn-approve {
+            background: rgba(0, 255, 136, 0.15); color: var(--success); border: 1px solid rgba(0, 255, 136, 0.3) !important;
+        }
+        .btn-approve:hover { background: rgba(0, 255, 136, 0.25); }
+        .btn-reject {
+            background: rgba(255, 51, 102, 0.15); color: var(--danger); border: 1px solid rgba(255, 51, 102, 0.3) !important;
+        }
+        .btn-reject:hover { background: rgba(255, 51, 102, 0.25); }
+        .btn-reply {
+            background: rgba(0, 240, 255, 0.15); color: var(--accent); border: 1px solid rgba(0, 240, 255, 0.3) !important;
+        }
+        .btn-reply:hover { background: rgba(0, 240, 255, 0.25); }
+        .admin-tabs {
+            display: flex; gap: 8px; padding: 0 20px; margin-bottom: 16px;
+            overflow-x: auto; scrollbar-width: none;
+        }
+        .admin-tabs::-webkit-scrollbar { display: none; }
+        .admin-tab {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+            padding: 10px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
+            transition: all 0.3s ease; white-space: nowrap; color: var(--text-secondary);
+        }
+        .admin-tab:hover, .admin-tab.active {
+            border-color: var(--accent); color: var(--accent); background: rgba(0, 240, 255, 0.05);
+        }
+        .admin-tab .badge {
+            background: var(--danger); color: white; border-radius: 10px; padding: 2px 6px;
+            font-size: 10px; margin-left: 6px;
+        }
+        .empty-state {
+            text-align: center; padding: 60px 20px; color: var(--text-muted);
+        }
+        .empty-state-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
+        .balance-display {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(112, 0, 255, 0.1));
+            border: 1px solid rgba(0, 240, 255, 0.2); border-radius: 16px;
+            padding: 20px; text-align: center; margin: 0 20px 20px;
+        }
+        .balance-display .label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .balance-display .value { font-family: 'Orbitron', sans-serif; font-size: 32px; font-weight: 900; color: var(--accent); }
+        .balance-display .sub { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+        .insufficient-balance {
+            background: rgba(255, 51, 102, 0.1); border: 1px solid rgba(255, 51, 102, 0.2);
+            border-radius: 12px; padding: 12px 16px; margin-bottom: 16px;
+            font-size: 13px; color: var(--danger); text-align: center;
+        }
+
         @media (min-width: 480px) {
             .hero h1 { font-size: 32px; }
             .game-title { font-size: 24px; }
         }
     </style>
 <base target="_blank">
+<base target="_blank">
 </head>
 <body>
-    <div class="bg-particles" id="particles"></div>
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="scanline"></div>
     <div class="toast" id="toast"></div>
 
-    <!-- Header -->
-    <header class="header">
+    <header class="header" id="mainHeader">
         <div class="logo">
             <div class="logo-icon">⭐</div>
-            <div class="logo-text">ROCKSTAR</div>
+            <div class="logo-text">GTA 6 STORE</div>
         </div>
-        <div class="balance-badge" onclick="showPage('profile')">
-            <span>💰</span>
-            <span class="amount" id="headerBalance">$0.00</span>
+        <div style="display:flex;align-items:center;gap:10px">
+            <div class="admin-badge" id="adminBadge" style="display:none">ADMIN</div>
+            <div class="balance-badge" onclick="showPage('profile')">
+                <span>💎</span>
+                <span class="amount" id="headerBalance">$0.00</span>
+            </div>
         </div>
     </header>
 
-    <!-- Main Content -->
     <main class="main-content">
-        <!-- HOME PAGE -->
         <div class="page active" id="page-home">
             <div class="hero">
                 <div class="hero-badge"><span>🔥</span><span>Pre-Order Now</span></div>
                 <h1>GRAND THEFT<br><span class="highlight">AUTO VI</span></h1>
-                <p class="hero-subtitle">The most anticipated game of the decade is finally here! Get your official key today.</p>
+                <p class="hero-subtitle">The most anticipated game of the decade. Get your official key today.</p>
             </div>
             <div class="game-card">
                 <div class="game-image">
@@ -389,9 +508,14 @@
                         <span class="old-price">$99.99</span>
                         <span class="current-price">$49.99</span>
                     </div>
-                    <button class="btn-primary" onclick="openPreorderModal()">
-                        <span>🛒</span><span>Pre-Order Now</span>
-                    </button>
+                    <div id="buyButtonContainer">
+                        <button class="btn-primary" onclick="openPreorderModal()">
+                            <span>🛒</span><span>Pre-Order Now</span>
+                        </button>
+                    </div>
+                    <div id="insufficientBalanceMsg" class="insufficient-balance" style="display:none">
+                        ⚠️ Insufficient balance. Please top up first.
+                    </div>
                 </div>
             </div>
             <div class="section">
@@ -422,7 +546,6 @@
             </div>
         </div>
 
-        <!-- PROFILE PAGE -->
         <div class="page" id="page-profile">
             <div class="profile-header">
                 <div class="avatar" id="userAvatar">👤</div>
@@ -436,7 +559,7 @@
             </div>
             <div class="menu-list">
                 <div class="menu-item" onclick="openDepositModal()">
-                    <div class="menu-icon">💰</div><div class="menu-text">Top Up Balance</div><div class="menu-arrow">›</div>
+                    <div class="menu-icon">💎</div><div class="menu-text">Top Up Balance</div><div class="menu-arrow">›</div>
                 </div>
                 <div class="menu-item" onclick="showOrders()">
                     <div class="menu-icon">📦</div><div class="menu-text">My Orders</div><div class="menu-arrow">›</div>
@@ -444,10 +567,12 @@
                 <div class="menu-item" onclick="showPage('support')">
                     <div class="menu-icon">❓</div><div class="menu-text">Help & Support</div><div class="menu-arrow">›</div>
                 </div>
+                <div class="menu-item" id="adminMenuItem" onclick="showPage('admin')" style="display:none">
+                    <div class="menu-icon">🛡️</div><div class="menu-text">Admin Panel</div><div class="menu-arrow">›</div>
+                </div>
             </div>
         </div>
 
-        <!-- SUPPORT PAGE -->
         <div class="page" id="page-support">
             <div class="support-header">
                 <div class="support-avatar">🎧</div>
@@ -467,7 +592,68 @@
             </div>
         </div>
 
-        <!-- SUCCESS PAGE -->
+        <div class="page" id="page-admin">
+            <div class="profile-header admin-header">
+                <div class="avatar" style="background:linear-gradient(135deg,#ff3366,#7000ff);box-shadow:0 8px 30px rgba(255,51,102,0.3)">🛡️</div>
+                <div class="profile-name">Admin Panel</div>
+                <div class="profile-id">Manage deposits, orders & support</div>
+            </div>
+            <div class="balance-display">
+                <div class="label">Bot Balance</div>
+                <div class="value" id="botBalance">$0.00</div>
+                <div class="sub">Total user deposits pending confirmation</div>
+            </div>
+            <div class="admin-tabs">
+                <div class="admin-tab active" onclick="switchAdminTab('deposits', this)">
+                    💰 Deposits <span class="badge" id="depositBadge">0</span>
+                </div>
+                <div class="admin-tab" onclick="switchAdminTab('orders', this)">
+                    📦 Orders <span class="badge" id="orderBadge">0</span>
+                </div>
+                <div class="admin-tab" onclick="switchAdminTab('support', this)">
+                    💬 Support <span class="badge" id="supportBadge">0</span>
+                </div>
+            </div>
+            <div id="adminDepositsList" style="padding:0 20px">
+                <div class="empty-state">
+                    <div class="empty-state-icon">💰</div>
+                    <div>No pending deposits</div>
+                </div>
+            </div>
+            <div id="adminOrdersList" style="padding:0 20px;display:none">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📦</div>
+                    <div>No pending orders</div>
+                </div>
+            </div>
+            <div id="adminSupportList" style="padding:0 20px;display:none">
+                <div class="empty-state">
+                    <div class="empty-state-icon">💬</div>
+                    <div>No support tickets</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="adminReplyModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title">💬 Reply to User</div>
+                    <div class="modal-close" onclick="closeModal('adminReplyModal')">✕</div>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">User Message</label>
+                    <div id="replyOriginalMessage" style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px;font-size:14px;color:var(--text-secondary);margin-bottom:16px"></div>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Your Reply</label>
+                    <textarea class="input-field" placeholder="Type your reply..." id="adminReplyInput"></textarea>
+                </div>
+                <button class="btn-primary" onclick="sendAdminReply()">
+                    <span>📤</span><span>Send Reply</span>
+                </button>
+            </div>
+        </div>
+
         <div class="page" id="page-success">
             <div class="success-animation">
                 <div class="success-circle">✅</div>
@@ -479,7 +665,6 @@
             </div>
         </div>
 
-        <!-- ORDERS PAGE -->
         <div class="page" id="page-orders">
             <div style="padding:24px 20px;text-align:center">
                 <div style="font-family:'Orbitron',sans-serif;font-size:22px;font-weight:700;margin-bottom:8px">📦 My Orders</div>
@@ -495,17 +680,16 @@
         </div>
     </main>
 
-    <!-- Bottom Navigation -->
-    <nav class="bottom-nav">
+    <nav class="bottom-nav" id="bottomNav">
         <div class="nav-item active" onclick="showPage('home')" data-page="home"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></div>
         <div class="nav-item" onclick="showPage('profile')" data-page="profile"><span class="nav-icon">👤</span><span class="nav-label">Profile</span></div>
         <div class="nav-item" onclick="showPage('support')" data-page="support"><span class="nav-icon">❓</span><span class="nav-label">Support</span></div>
+        <div class="nav-item" onclick="showPage('admin')" data-page="admin" id="adminNavItem" style="display:none"><span class="nav-icon">🛡️</span><span class="nav-label">Admin</span></div>
     </nav>
 
-    <!-- DEPOSIT MODAL -->
     <div class="modal-overlay" id="depositModal">
         <div class="modal-content">
-            <div class="modal-header"><div class="modal-title">💰 Top Up Balance</div><div class="modal-close" onclick="closeModal('depositModal')">✕</div></div>
+            <div class="modal-header"><div class="modal-title">💎 Top Up Balance</div><div class="modal-close" onclick="closeModal('depositModal')">✕</div></div>
             <div id="cryptoList">
                 <div class="crypto-list">
                     <div class="crypto-item" onclick="selectCrypto('btc')"><div class="crypto-icon">₿</div><div class="crypto-info"><div class="crypto-name">Bitcoin (BTC)</div><div class="crypto-network">BTC Network</div></div><div class="crypto-arrow">›</div></div>
@@ -541,7 +725,6 @@
         </div>
     </div>
 
-    <!-- PREORDER MODAL -->
     <div class="modal-overlay" id="preorderModal">
         <div class="modal-content">
             <div class="modal-header"><div class="modal-title">🛒 Pre-Order GTA 6</div><div class="modal-close" onclick="closeModal('preorderModal')">✕</div></div>
@@ -569,6 +752,9 @@
                     <div class="region-card" onclick="selectPreorderRegion(this, 'asia')"><span class="region-flag">🇯🇵</span><span class="region-name">Asia</span></div>
                 </div>
             </div>
+            <div id="preorderBalanceInfo" style="text-align:center;margin-bottom:16px;font-size:13px;color:var(--text-secondary)">
+                Your balance: <span style="color:var(--accent);font-weight:700" id="preorderBalanceDisplay">$0.00</span>
+            </div>
             <button class="btn-primary" onclick="placeOrder()">
                 <span>✅</span><span>Confirm Pre-Order</span>
             </button>
@@ -576,14 +762,15 @@
     </div>
 
     <script>
-        // ==================== TELEGRAM WEBAPP INIT ====================
         const tg = window.Telegram.WebApp;
         tg.ready();
         tg.expand();
-        tg.setHeaderColor('#0a0a0f');
-        tg.setBackgroundColor('#0a0a0f');
+        tg.setHeaderColor('#07070b');
+        tg.setBackgroundColor('#07070b');
 
-        // ==================== DATA ====================
+        const ADMIN_IDS = [6745364776];
+        const GAME_PRICE = 49.99;
+
         const CRYPTO_ADDRESSES = {
             btc: { name: 'Bitcoin (BTC)', icon: '₿', address: 'bc1q3k6xg7n5flznj89mnchmkk7wx93mmd7qgr6rtu', network: 'BTC Network' },
             eth: { name: 'Ethereum (ETH)', icon: '⟠', address: '0x0427cf8cF901191d5c9538071B114e1EBBF3Ce97', network: 'ERC20' },
@@ -593,84 +780,100 @@
             gram: { name: 'GRAM', icon: '💠', address: 'UQBuThKA8jH1NuBAmONG5ynkA8EeFtUIPPLOT4iZEewDtsEg', network: 'TON Network' }
         };
 
-        let userData = { balance: 0.00, totalDeposit: 0.00, orders: 0, platform: null, region: null, preorderPlatform: null, preorderRegion: null, currentCrypto: null };
+        let userData = {
+            balance: 0.00,
+            totalDeposit: 0.00,
+            orders: 0,
+            platform: null,
+            region: null,
+            preorderPlatform: null,
+            preorderRegion: null,
+            currentCrypto: null,
+            isAdmin: false,
+            userId: null
+        };
+
         let supportMessages = [];
         let orders = [];
+        let pendingDeposits = [];
+        let pendingOrders = [];
+        let supportTickets = [];
+        let currentReplyTicket = null;
 
-        // ==================== PARTICLES ====================
-        function createParticles() {
-            const container = document.getElementById('particles');
-            for (let i = 0; i < 30; i++) {
-                const p = document.createElement('div');
-                p.className = 'particle';
-                p.style.left = Math.random() * 100 + '%';
-                p.style.top = Math.random() * 100 + '%';
-                p.style.animationDelay = Math.random() * 15 + 's';
-                p.style.animationDuration = (10 + Math.random() * 10) + 's';
-                container.appendChild(p);
-            }
-        }
-        createParticles();
-
-        // ==================== TOAST ====================
-        function showToast(message, type = 'success') {
+        function showToast(message, type) {
             const toast = document.getElementById('toast');
             toast.textContent = message;
-            toast.className = 'toast ' + type;
+            toast.className = 'toast ' + (type || 'success');
             toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3000);
+            setTimeout(function() { toast.classList.remove('show'); }, 3000);
         }
 
-        // ==================== PAGE NAVIGATION ====================
         function showPage(pageName) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.getElementById('page-' + pageName).classList.add('active');
-            document.querySelectorAll('.nav-item').forEach(item => {
+            document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+            var pageEl = document.getElementById('page-' + pageName);
+            if (pageEl) pageEl.classList.add('active');
+            document.querySelectorAll('.nav-item').forEach(function(item) {
                 item.classList.remove('active');
                 if (item.dataset.page === pageName) item.classList.add('active');
             });
             closeAllModals();
             window.scrollTo(0, 0);
             if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+            if (pageName === 'home') updateBuyButtonState();
         }
 
-        // ==================== MODAL ====================
-        function openDepositModal() { document.getElementById('depositModal').classList.add('active'); backToCryptoList(); }
-        function openPreorderModal() { document.getElementById('preorderModal').classList.add('active'); }
+        function openDepositModal() {
+            document.getElementById('depositModal').classList.add('active');
+            backToCryptoList();
+        }
+        function openPreorderModal() {
+            document.getElementById('preorderModal').classList.add('active');
+            document.getElementById('preorderBalanceDisplay').textContent = '$' + userData.balance.toFixed(2);
+        }
         function closeModal(modalId) { document.getElementById(modalId).classList.remove('active'); }
-        function closeAllModals() { document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active')); }
+        function closeAllModals() { document.querySelectorAll('.modal-overlay').forEach(function(m) { m.classList.remove('active'); }); }
 
-        // ==================== PLATFORM & REGION ====================
         function selectPlatform(el, platform) {
-            document.querySelectorAll('#page-home .platform-card').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('#page-home .platform-card').forEach(function(p) { p.classList.remove('active'); });
             el.classList.add('active');
             userData.platform = platform;
         }
         function selectRegion(el, region) {
-            document.querySelectorAll('#page-home .region-card').forEach(r => r.classList.remove('active'));
+            document.querySelectorAll('#page-home .region-card').forEach(function(r) { r.classList.remove('active'); });
             el.classList.add('active');
             userData.region = region;
         }
         function selectPreorderPlatform(el, platform) {
-            document.querySelectorAll('#preorderModal .platform-card').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('#preorderModal .platform-card').forEach(function(p) { p.classList.remove('active'); });
             el.classList.add('active');
             userData.preorderPlatform = platform;
         }
         function selectPreorderRegion(el, region) {
-            document.querySelectorAll('#preorderModal .region-card').forEach(r => r.classList.remove('active'));
+            document.querySelectorAll('#preorderModal .region-card').forEach(function(r) { r.classList.remove('active'); });
             el.classList.add('active');
             userData.preorderRegion = region;
         }
 
-        // ==================== CRYPTO DEPOSIT ====================
+        function updateBuyButtonState() {
+            var container = document.getElementById('buyButtonContainer');
+            var msg = document.getElementById('insufficientBalanceMsg');
+            if (userData.balance >= GAME_PRICE) {
+                container.innerHTML = '<button class="btn-primary" onclick="openPreorderModal()"><span>🛒</span><span>Pre-Order Now</span></button>';
+                msg.style.display = 'none';
+            } else {
+                container.innerHTML = '<button class="btn-primary" disabled><span>🔒</span><span>Insufficient Balance</span></button>';
+                msg.style.display = 'block';
+            }
+        }
+
         function selectCrypto(cryptoKey) {
-            const crypto = CRYPTO_ADDRESSES[cryptoKey];
+            var crypto = CRYPTO_ADDRESSES[cryptoKey];
             if (!crypto) return;
             userData.currentCrypto = cryptoKey;
             document.getElementById('cryptoList').style.display = 'none';
             document.getElementById('walletView').style.display = 'block';
             document.getElementById('walletAddress').textContent = crypto.address;
-            document.getElementById('walletAmount').textContent = '$49.99';
+            document.getElementById('walletAmount').textContent = '$' + GAME_PRICE.toFixed(2);
             if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
         }
 
@@ -682,12 +885,11 @@
         }
 
         function copyWalletAddress() {
-            const addr = document.getElementById('walletAddress').textContent;
-            navigator.clipboard.writeText(addr).then(() => {
+            var addr = document.getElementById('walletAddress').textContent;
+            navigator.clipboard.writeText(addr).then(function() {
                 showToast('✅ Address copied!');
-            }).catch(() => {
-                // Fallback
-                const ta = document.createElement('textarea');
+            }).catch(function() {
+                var ta = document.createElement('textarea');
                 ta.value = addr;
                 document.body.appendChild(ta);
                 ta.select();
@@ -699,7 +901,7 @@
         }
 
         function confirmPayment() {
-            const txHash = document.getElementById('txHashInput').value.trim();
+            var txHash = document.getElementById('txHashInput').value.trim();
             if (!txHash || txHash.length < 5) {
                 showToast('❌ Please enter a valid TX hash', 'error');
                 return;
@@ -709,30 +911,27 @@
                 return;
             }
 
-            const crypto = CRYPTO_ADDRESSES[userData.currentCrypto];
-            const depositData = {
-                action: 'deposit',
+            var crypto = CRYPTO_ADDRESSES[userData.currentCrypto];
+            var depositData = {
+                action: 'deposit_request',
                 crypto: userData.currentCrypto,
                 crypto_name: crypto.name,
                 address: crypto.address,
                 network: crypto.network,
                 tx_hash: txHash,
-                amount: 49.99,
+                amount: GAME_PRICE,
+                user_id: userData.userId,
                 timestamp: new Date().toISOString()
             };
 
-            // Send to bot
             tg.sendData(JSON.stringify(depositData));
 
-            // Show success
             closeModal('depositModal');
             showToast('✅ Deposit request sent! Waiting for admin confirmation.');
             backToCryptoList();
-
             if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
         }
 
-        // ==================== PREORDER ====================
         function placeOrder() {
             if (!userData.preorderPlatform) {
                 showToast('❌ Please select a platform', 'error');
@@ -742,58 +941,62 @@
                 showToast('❌ Please select a region', 'error');
                 return;
             }
+            if (userData.balance < GAME_PRICE) {
+                showToast('❌ Insufficient balance. Top up first.', 'error');
+                return;
+            }
 
-            const orderData = {
+            var orderData = {
                 action: 'create_order',
                 platform: userData.preorderPlatform,
                 region: userData.preorderRegion,
-                price: 49.99,
+                price: GAME_PRICE,
+                user_id: userData.userId,
                 timestamp: new Date().toISOString()
             };
 
-            // Send to bot
             tg.sendData(JSON.stringify(orderData));
 
-            // Add to local orders
+            userData.balance -= GAME_PRICE;
             orders.push({
                 id: orders.length + 1,
                 platform: userData.preorderPlatform,
                 region: userData.preorderRegion,
-                price: 49.99,
+                price: GAME_PRICE,
                 status: 'pending',
                 date: new Date().toLocaleDateString()
             });
             userData.orders++;
             updateStats();
+            updateBuyButtonState();
 
             closeModal('preorderModal');
             showPage('success');
             if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
         }
 
-        // ==================== SUPPORT ====================
         function sendSupportMessage() {
-            const input = document.getElementById('supportInput');
-            const message = input.value.trim();
+            var input = document.getElementById('supportInput');
+            var message = input.value.trim();
             if (!message) return;
 
-            // Add to chat
-            const container = document.getElementById('chatContainer');
-            const placeholder = document.getElementById('chatPlaceholder');
+            var container = document.getElementById('chatContainer');
+            var placeholder = document.getElementById('chatPlaceholder');
             if (placeholder) placeholder.style.display = 'none';
 
-            const msgDiv = document.createElement('div');
+            var msgDiv = document.createElement('div');
             msgDiv.className = 'chat-message user';
-            msgDiv.innerHTML = `<div class="chat-message-text">${escapeHtml(message)}</div><div class="chat-message-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>`;
+            var time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            msgDiv.innerHTML = '<div class="chat-message-text">' + escapeHtml(message) + '</div><div class="chat-message-time">' + time + '</div>';
             container.appendChild(msgDiv);
             container.scrollTop = container.scrollHeight;
 
             supportMessages.push({ text: message, from: 'user', time: new Date() });
 
-            // Send to bot
-            const supportData = {
+            var supportData = {
                 action: 'support_message',
                 message: message,
+                user_id: userData.userId,
                 timestamp: new Date().toISOString()
             };
             tg.sendData(JSON.stringify(supportData));
@@ -804,42 +1007,23 @@
         }
 
         function escapeHtml(text) {
-            const div = document.createElement('div');
+            var div = document.createElement('div');
             div.textContent = text;
             return div.innerHTML;
         }
 
-        // ==================== ORDERS ====================
         function showOrders() {
-            const list = document.getElementById('ordersList');
+            var list = document.getElementById('ordersList');
             if (orders.length === 0) {
-                list.innerHTML = `
-                    <div class="chat-placeholder" style="padding:40px 20px">
-                        <div class="chat-placeholder-icon">📦</div>
-                        <div>No orders yet</div>
-                        <div style="font-size:13px;margin-top:8px">Your orders will appear here</div>
-                    </div>`;
+                list.innerHTML = '<div class="chat-placeholder" style="padding:40px 20px"><div class="chat-placeholder-icon">📦</div><div>No orders yet</div><div style="font-size:13px;margin-top:8px">Your orders will appear here</div></div>';
             } else {
-                list.innerHTML = orders.map(o => `
-                    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-                            <span style="font-weight:600;font-size:15px">🎮 GTA 6</span>
-                            <span style="color:var(--accent);font-weight:700;font-family:'Orbitron',sans-serif">$${o.price}</span>
-                        </div>
-                        <div style="font-size:13px;color:var(--text-secondary);margin-bottom:4px">
-                            Platform: ${o.platform.toUpperCase()} | Region: ${o.region.toUpperCase()}
-                        </div>
-                        <div style="font-size:12px;color:var(--text-muted)">Date: ${o.date}</div>
-                        <div style="margin-top:8px">
-                            <span style="background:rgba(255,165,2,0.15);color:var(--warning);padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600">⏳ Pending</span>
-                        </div>
-                    </div>
-                `).join('');
+                list.innerHTML = orders.map(function(o) {
+                    return '<div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-weight:600;font-size:15px">🎮 GTA 6</span><span style="color:var(--accent);font-weight:700;font-family:Orbitron,sans-serif">$' + o.price + '</span></div><div style="font-size:13px;color:var(--text-secondary);margin-bottom:4px">Platform: ' + o.platform.toUpperCase() + ' | Region: ' + o.region.toUpperCase() + '</div><div style="font-size:12px;color:var(--text-muted)">Date: ' + o.date + '</div><div style="margin-top:8px"><span style="background:rgba(255,165,2,0.15);color:var(--warning);padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600">⏳ Pending</span></div></div>';
+                }).join('');
             }
             showPage('orders');
         }
 
-        // ==================== STATS ====================
         function updateStats() {
             document.getElementById('headerBalance').textContent = '$' + userData.balance.toFixed(2);
             document.getElementById('statBalance').textContent = '$' + userData.balance.toFixed(0);
@@ -847,27 +1031,239 @@
             document.getElementById('statOrders').textContent = userData.orders;
         }
 
-        // ==================== USER DATA ====================
         if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-            const user = tg.initDataUnsafe.user;
+            var user = tg.initDataUnsafe.user;
+            userData.userId = user.id;
             document.getElementById('userName').textContent = user.first_name || 'User';
             document.getElementById('userId').textContent = 'ID: ' + user.id;
             if (user.username) {
                 document.getElementById('userAvatar').textContent = user.username.charAt(0).toUpperCase();
             }
-            // Request balance from bot
-            tg.sendData(JSON.stringify({ action: 'get_user_data' }));
+            if (ADMIN_IDS.indexOf(user.id) !== -1) {
+                userData.isAdmin = true;
+                document.getElementById('adminBadge').style.display = 'block';
+                document.getElementById('adminMenuItem').style.display = 'flex';
+                document.getElementById('adminNavItem').style.display = 'flex';
+            }
+            tg.sendData(JSON.stringify({ action: 'get_user_data', user_id: user.id }));
         }
 
-        // ==================== CLOSE MODAL ON OVERLAY CLICK ====================
-        document.querySelectorAll('.modal-overlay').forEach(overlay => {
-            overlay.addEventListener('click', (e) => {
+        document.querySelectorAll('.modal-overlay').forEach(function(overlay) {
+            overlay.addEventListener('click', function(e) {
                 if (e.target === overlay) overlay.classList.remove('active');
             });
         });
 
-        // ==================== INIT ====================
+        // ==================== ADMIN PANEL FUNCTIONS ====================
+        function switchAdminTab(tab, el) {
+            document.querySelectorAll('.admin-tab').forEach(function(t) { t.classList.remove('active'); });
+            el.classList.add('active');
+            document.getElementById('adminDepositsList').style.display = 'none';
+            document.getElementById('adminOrdersList').style.display = 'none';
+            document.getElementById('adminSupportList').style.display = 'none';
+            document.getElementById('admin' + tab.charAt(0).toUpperCase() + tab.slice(1) + 'List').style.display = 'block';
+        }
+
+        function renderAdminDeposits() {
+            var list = document.getElementById('adminDepositsList');
+            if (pendingDeposits.length === 0) {
+                list.innerHTML = '<div class="empty-state"><div class="empty-state-icon">💰</div><div>No pending deposits</div></div>';
+                return;
+            }
+            list.innerHTML = pendingDeposits.map(function(d, i) {
+                return '<div class="notification-card deposit"><div class="notification-header"><span class="notification-type deposit">💰 Deposit</span><span class="notification-time">' + new Date(d.timestamp).toLocaleString() + '</span></div><div class="notification-body"><strong>User:</strong> ' + (d.user_name || 'User ' + d.user_id) + '<br><strong>Amount:</strong> $' + d.amount + '<br><strong>Crypto:</strong> ' + d.crypto_name + '<br><strong>TX Hash:</strong> <code style="color:var(--accent);font-size:11px">' + d.tx_hash + '</code></div><div class="notification-actions"><button class="btn-approve" onclick="approveDeposit(' + i + ')">✅ Approve</button><button class="btn-reject" onclick="rejectDeposit(' + i + ')">❌ Reject</button></div></div>';
+            }).join('');
+            document.getElementById('depositBadge').textContent = pendingDeposits.length;
+        }
+
+        function renderAdminOrders() {
+            var list = document.getElementById('adminOrdersList');
+            if (pendingOrders.length === 0) {
+                list.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📦</div><div>No pending orders</div></div>';
+                return;
+            }
+            list.innerHTML = pendingOrders.map(function(o, i) {
+                return '<div class="notification-card order"><div class="notification-header"><span class="notification-type order">📦 Order</span><span class="notification-time">' + new Date(o.timestamp).toLocaleString() + '</span></div><div class="notification-body"><strong>User:</strong> ' + (o.user_name || 'User ' + o.user_id) + '<br><strong>Game:</strong> GTA 6<br><strong>Platform:</strong> ' + o.platform.toUpperCase() + '<br><strong>Region:</strong> ' + o.region.toUpperCase() + '<br><strong>Price:</strong> $' + o.price + '</div><div class="notification-actions"><button class="btn-success" onclick="completeOrder(' + i + ')">✅ Complete</button><button class="btn-reject" onclick="cancelOrder(' + i + ')">❌ Cancel</button></div></div>';
+            }).join('');
+            document.getElementById('orderBadge').textContent = pendingOrders.length;
+        }
+
+        function renderAdminSupport() {
+            var list = document.getElementById('adminSupportList');
+            if (supportTickets.length === 0) {
+                list.innerHTML = '<div class="empty-state"><div class="empty-state-icon">💬</div><div>No support tickets</div></div>';
+                return;
+            }
+            list.innerHTML = supportTickets.map(function(t, i) {
+                return '<div class="notification-card support"><div class="notification-header"><span class="notification-type support">💬 Support</span><span class="notification-time">' + new Date(t.timestamp).toLocaleString() + '</span></div><div class="notification-body"><strong>User:</strong> ' + (t.user_name || 'User ' + t.user_id) + '<br><strong>Message:</strong> ' + escapeHtml(t.message) + '</div><div class="notification-actions"><button class="btn-reply" onclick="openReplyModal(' + i + ')">💬 Reply</button></div></div>';
+            }).join('');
+            document.getElementById('supportBadge').textContent = supportTickets.length;
+        }
+
+        function approveDeposit(index) {
+            var deposit = pendingDeposits[index];
+            if (!deposit) return;
+            tg.sendData(JSON.stringify({
+                action: 'admin_approve_deposit',
+                deposit_id: deposit.id || index,
+                user_id: deposit.user_id,
+                amount: deposit.amount,
+                timestamp: new Date().toISOString()
+            }));
+            pendingDeposits.splice(index, 1);
+            renderAdminDeposits();
+            showToast('✅ Deposit approved!');
+        }
+
+        function rejectDeposit(index) {
+            var deposit = pendingDeposits[index];
+            if (!deposit) return;
+            tg.sendData(JSON.stringify({
+                action: 'admin_reject_deposit',
+                deposit_id: deposit.id || index,
+                user_id: deposit.user_id,
+                timestamp: new Date().toISOString()
+            }));
+            pendingDeposits.splice(index, 1);
+            renderAdminDeposits();
+            showToast('❌ Deposit rejected!');
+        }
+
+        function completeOrder(index) {
+            var order = pendingOrders[index];
+            if (!order) return;
+            tg.sendData(JSON.stringify({
+                action: 'admin_complete_order',
+                order_id: order.id || index,
+                user_id: order.user_id,
+                timestamp: new Date().toISOString()
+            }));
+            pendingOrders.splice(index, 1);
+            renderAdminOrders();
+            showToast('✅ Order completed!');
+        }
+
+        function cancelOrder(index) {
+            var order = pendingOrders[index];
+            if (!order) return;
+            tg.sendData(JSON.stringify({
+                action: 'admin_cancel_order',
+                order_id: order.id || index,
+                user_id: order.user_id,
+                timestamp: new Date().toISOString()
+            }));
+            pendingOrders.splice(index, 1);
+            renderAdminOrders();
+            showToast('❌ Order cancelled!');
+        }
+
+        function openReplyModal(index) {
+            var ticket = supportTickets[index];
+            if (!ticket) return;
+            currentReplyTicket = index;
+            document.getElementById('replyOriginalMessage').textContent = ticket.message;
+            document.getElementById('adminReplyInput').value = '';
+            document.getElementById('adminReplyModal').classList.add('active');
+        }
+
+        function sendAdminReply() {
+            var reply = document.getElementById('adminReplyInput').value.trim();
+            if (!reply) {
+                showToast('❌ Please enter a reply', 'error');
+                return;
+            }
+            var ticket = supportTickets[currentReplyTicket];
+            if (!ticket) return;
+
+            tg.sendData(JSON.stringify({
+                action: 'admin_support_reply',
+                ticket_id: ticket.id || currentReplyTicket,
+                user_id: ticket.user_id,
+                reply: reply,
+                timestamp: new Date().toISOString()
+            }));
+
+            supportTickets.splice(currentReplyTicket, 1);
+            renderAdminSupport();
+            closeModal('adminReplyModal');
+            showToast('✅ Reply sent!');
+        }
+
+        // ==================== HANDLE BOT MESSAGES ====================
+        function handleBotEvent(event) {
+            try {
+                var data = JSON.parse(event.data);
+                if (data.action === 'deposit_approved') {
+                    userData.balance += parseFloat(data.amount);
+                    userData.totalDeposit += parseFloat(data.amount);
+                    updateStats();
+                    updateBuyButtonState();
+                    showToast('✅ Deposit of $' + data.amount + ' approved!');
+                } else if (data.action === 'deposit_rejected') {
+                    showToast('❌ Deposit rejected by admin', 'error');
+                } else if (data.action === 'new_deposit') {
+                    pendingDeposits.push(data);
+                    renderAdminDeposits();
+                    showToast('💰 New deposit request!');
+                } else if (data.action === 'new_order') {
+                    pendingOrders.push(data);
+                    renderAdminOrders();
+                    showToast('📦 New order!');
+                } else if (data.action === 'new_support_ticket') {
+                    supportTickets.push(data);
+                    renderAdminSupport();
+                    showToast('💬 New support ticket!');
+                } else if (data.action === 'support_reply') {
+                    var container = document.getElementById('chatContainer');
+                    var placeholder = document.getElementById('chatPlaceholder');
+                    if (placeholder) placeholder.style.display = 'none';
+                    var msgDiv = document.createElement('div');
+                    msgDiv.className = 'chat-message admin';
+                    var time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                    msgDiv.innerHTML = '<div class="chat-message-sender">🛡️ Support Team</div><div class="chat-message-text">' + escapeHtml(data.reply) + '</div><div class="chat-message-time">' + time + '</div>';
+                    container.appendChild(msgDiv);
+                    container.scrollTop = container.scrollHeight;
+                    showToast('💬 New reply from support!');
+                } else if (data.action === 'user_data') {
+                    userData.balance = parseFloat(data.balance) || 0;
+                    userData.totalDeposit = parseFloat(data.total_deposit) || 0;
+                    userData.orders = parseInt(data.orders) || 0;
+                    updateStats();
+                    updateBuyButtonState();
+                }
+            } catch(e) {
+                console.log('Event data:', event.data);
+            }
+        }
+
+        // Sync balance periodically
+        setInterval(function() {
+            if (userData.userId) {
+                tg.sendData(JSON.stringify({ action: 'get_user_data', user_id: userData.userId }));
+            }
+        }, 30000);
+
+        // Listen for bot messages (via Telegram event or postMessage)
+        window.addEventListener('message', handleBotEvent);
+
+        // Demo data for testing admin panel
+        function loadDemoData() {
+            pendingDeposits = [
+                { id: 1, user_id: 12345, user_name: 'Test User', amount: 49.99, crypto: 'btc', crypto_name: 'Bitcoin (BTC)', tx_hash: '0xabc123...def456', timestamp: new Date().toISOString() }
+            ];
+            pendingOrders = [
+                { id: 1, user_id: 12345, user_name: 'Test User', platform: 'pc', region: 'global', price: 49.99, timestamp: new Date().toISOString() }
+            ];
+            supportTickets = [
+                { id: 1, user_id: 12345, user_name: 'Test User', message: 'When will I receive my key?', timestamp: new Date().toISOString() }
+            ];
+            renderAdminDeposits();
+            renderAdminOrders();
+            renderAdminSupport();
+        }
+
         updateStats();
+        updateBuyButtonState();
     </script>
 </body>
 </html>
